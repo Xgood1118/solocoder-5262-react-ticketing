@@ -1,0 +1,160 @@
+{
+  "users": {
+    "22467227865845760": {
+      "id": 22467227865845760,
+      "name": "Admin",
+      "email": "admin@example.com",
+      "role": "admin",
+      "avatar": "",
+      "status": "online",
+      "created_at": "2026-06-08T06:15:45.4129822+08:00"
+    },
+    "22467227865845761": {
+      "id": 22467227865845761,
+      "name": "Alice Wang",
+      "email": "alice@example.com",
+      "role": "agent",
+      "avatar": "",
+      "status": "online",
+      "created_at": "2026-06-08T06:15:45.4129822+08:00"
+    },
+    "22467227865845762": {
+      "id": 22467227865845762,
+      "name": "Bob Chen",
+      "email": "bob@example.com",
+      "role": "agent",
+      "avatar": "",
+      "status": "online",
+      "created_at": "2026-06-08T06:15:45.4129822+08:00"
+    },
+    "22467227865845763": {
+      "id": 22467227865845763,
+      "name": "Customer One",
+      "email": "customer1@example.com",
+      "role": "customer",
+      "avatar": "",
+      "status": "online",
+      "created_at": "2026-06-08T06:15:45.4129822+08:00"
+    },
+    "22467227865845764": {
+      "id": 22467227865845764,
+      "name": "Customer Two",
+      "email": "customer2@example.com",
+      "role": "customer",
+      "avatar": "",
+      "status": "offline",
+      "created_at": "2026-06-08T06:15:45.4129822+08:00"
+    }
+  },
+  "tickets": {
+    "22467231921868800": {
+      "id": 22467231921868800,
+      "title": "????",
+      "description": "??????,??????",
+      "priority": "P1",
+      "status": "open",
+      "customer_id": 22467227865845763,
+      "customer_name": "Customer One",
+      "agent_id": 22467227865845761,
+      "agent_name": "Alice Wang",
+      "category": "????",
+      "tags": null,
+      "created_at": "2026-06-08T06:16:16.3571813+08:00",
+      "updated_at": "2026-06-08T06:16:16.3577094+08:00",
+      "resolved_at": null,
+      "closed_at": null,
+      "first_response_at": "2026-06-08T06:16:16.3577094+08:00",
+      "sla_response_due": 1780899376,
+      "attachment_ids": []
+    },
+    "22468856185622528": {
+      "id": 22468856185622528,
+      "title": "���Թ���",
+      "description": "����һ�����Թ���",
+      "priority": "P1",
+      "status": "open",
+      "customer_id": 22467227865845763,
+      "customer_name": "Customer One",
+      "agent_id": 22467227865845762,
+      "agent_name": "Bob Chen",
+      "category": "",
+      "tags": null,
+      "created_at": "2026-06-08T09:42:48.5060042+08:00",
+      "updated_at": "2026-06-08T09:42:48.5060042+08:00",
+      "resolved_at": null,
+      "closed_at": null,
+      "first_response_at": "2026-06-08T09:42:48.5060042+08:00",
+      "sla_response_due": 1780911768,
+      "attachment_ids": []
+    },
+    "22468896491835392": {
+      "id": 22468896491835392,
+      "title": "网络连接问题",
+      "description": "客户报告无法访问内网VPN，请尽快处理",
+      "priority": "P0",
+      "status": "open",
+      "customer_id": 22467227865845763,
+      "customer_name": "Customer One",
+      "agent_id": 22467227865845761,
+      "agent_name": "Alice Wang",
+      "category": "网络",
+      "tags": [
+        "vpn",
+        "紧急"
+      ],
+      "created_at": "2026-06-08T09:47:56.0182012+08:00",
+      "updated_at": "2026-06-08T09:47:56.0197151+08:00",
+      "resolved_at": null,
+      "closed_at": null,
+      "first_response_at": "2026-06-08T09:47:56.0197151+08:00",
+      "sla_response_due": 1780890476,
+      "attachment_ids": []
+    }
+  },
+  "comments": {},
+  "templates": {
+    "22467227865845765": {
+      "id": 22467227865845765,
+      "title": "Greeting",
+      "body": "Hello! Thank you for contacting us. How can we help you today?",
+      "category": "general",
+      "created_at": "2026-06-08T06:15:45.4129822+08:00"
+    },
+    "22467227865845766": {
+      "id": 22467227865845766,
+      "title": "Password Reset",
+      "body": "Please follow these steps to reset your password...",
+      "category": "account",
+      "created_at": "2026-06-08T06:15:45.4129822+08:00"
+    },
+    "22467227865845767": {
+      "id": 22467227865845767,
+      "title": "Refund Request",
+      "body": "We've received your refund request. It will be processed within 3-5 business days.",
+      "category": "billing",
+      "created_at": "2026-06-08T06:15:45.4129822+08:00"
+    }
+  },
+  "daily_stats": {
+    "2026-06-08": {
+      "date": "2026-06-08",
+      "new_count": 3,
+      "resolved_count": 0,
+      "closed_count": 0,
+      "avg_resolution_minutes": 0,
+      "sla_achieved_count": 0,
+      "sla_total_count": 3,
+      "per_agent": {
+        "-1": {
+          "agent_id": -1,
+          "agent_name": "",
+          "resolved_count": 0,
+          "new_count": 3,
+          "avg_resolution_min": 0,
+          "sla_achieved": 0,
+          "sla_total": 3
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+需求：React + Go 全栈工单系统，5 状态流转、SLA 计时、分配机制、评论、通知、统计报表。
+
+背景：客服中心想替代现有的 Zendesk 订阅版，自建一个轻量工单系统。要支持工单全生命周期、谁负责、超时升级、跟客户邮件沟通。技术栈前端 React + 后端 Go（Gin），数据库用内存 + JSON 持久化（不上 MySQL）。
+
+核心功能：
+- 工单创建：客户填表（标题、描述、优先级、附件），系统自动分配工单 ID 和创建时间
+- 5 状态机：新建 → 处理中 → 待客户回复 → 已解决 → 已关闭；可从已解决重开回处理中
+- 优先级：P0/P1/P2/P3，P0 SLA 2h 响应、P1 8h、P2 24h、P3 72h；超时变红 + 触发升级通知
+- 分配机制：自动分配给空闲度最高的客服（按当前未解决工单数），手动转单给指定客服
+- 评论：客服和客户可双向留言，附件、内部备注（仅客服可见）
+- 邮件通知：状态变更、SLA 预警、转单时发邮件（用 mock SMTP，不接真服务）
+- 知识库：常用回复模板，一键插入到回复
+- 统计报表：每日工单量、解决率、平均处理时长、SLA 达成率，按客服 / 部门 / 类别聚合
+
+涉及模块：
+- `backend/internal/api/`：Gin handlers（ticket、comment、user、stats）
+- `backend/internal/domain/`：Ticket、Comment、User、Template 业务逻辑
+- `backend/internal/storage/`：内存 + JSON 持久化、BoltDB 索引
+- `backend/internal/notify/`：邮件、SLA 监控、升级
+- `frontend/src/pages/`：TicketList、TicketDetail、NewTicket、Stats、Login
+- `frontend/src/components/`：TicketCard、StatusBadge、SLATimer、CommentThread
+- `frontend/src/store/`：Zustand store
+
+注意事项：
+- 状态流转要做合法性校验：不能从"已关闭"直接跳到"处理中"（必须先重开）；不能从"新建"跳过"处理中"直接"已解决"
+- SLA 计时用绝对时间戳存进工单（如 `sla_response_at`），定时器扫描用 cron tick，不要每张工单都起 goroutine（会 OOM）
+- 工单 ID 用雪花算法生成（13 位时间戳 + 机器 ID + 序列号），保证分布式下唯一
+- 工单分配用事务：SELECT 客服列表 + 锁 + 选最优 + UPDATE 工单；不能两步分离否则竞态
+- 自动转单触发条件：当前客服离职 / 长期离线 / 工单被关闭后剩余工单 > 阈值
+- 评论附件上传到本地，URL 走 `/api/attachments/:id`（不直接暴露路径）
+- 邮件通知失败要重试 3 次（指数退避），不能丢
+- 内部备注和客户评论存同一张表但带 `is_internal` 标志，API 返回时按用户角色过滤
+- 报表聚合要按时间分区（每天一个聚合行），避免全表 SUM
+- Go 的 goroutine + 共享 map 一定要加锁，否则多客服并发改同张工单会 race
+- React Query 用于服务端状态（工单列表、详情），本地状态用 useState
+- WebSocket 实时推送新工单 / 新评论（Gin 的 gorilla/websocket）
