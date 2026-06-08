@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { useTicket, useUpdateTicketStatus, useAssignTicket } from '../api/tickets';
+import { useTicket, useUpdateTicketStatus, useTransferTicket } from '../api/tickets';
 import { useComments, useCreateComment } from '../api/comments';
 import { useAuthStore } from '../store/authStore';
 import { StatusBadge } from '../components/StatusBadge';
@@ -50,11 +50,11 @@ export const TicketDetail = () => {
   const { user } = useAuthStore();
   const ticketId = id ? parseInt(id) : undefined;
 
-  const { data: ticket, isLoading: ticketLoading } = useTicket(ticketId);
+  const { data: ticket, isLoading: ticketLoading, error: ticketError } = useTicket(ticketId);
   const { data: comments = [] } = useComments(ticketId);
   const updateStatusMutation = useUpdateTicketStatus();
   const createCommentMutation = useCreateComment();
-  const assignMutation = useAssignTicket();
+  const transferMutation = useTransferTicket();
 
   const [showAssignModal, setShowAssignModal] = useState(false);
   const agents = getUsersByRole('agent');
@@ -84,7 +84,7 @@ export const TicketDetail = () => {
 
   const handleAssign = (agentId: number, agentName: string) => {
     if (!ticketId) return;
-    assignMutation.mutate({ id: ticketId, agentId, agentName });
+    transferMutation.mutate({ id: ticketId, agentId });
     setShowAssignModal(false);
   };
 
@@ -96,6 +96,14 @@ export const TicketDetail = () => {
           <div className="h-64 bg-gray-200 rounded" />
           <div className="h-32 bg-gray-200 rounded" />
         </div>
+      </div>
+    );
+  }
+
+  if (ticketError) {
+    return (
+      <div className="p-6 text-center">
+        <p className="text-red-500">加载失败：{(ticketError as Error).message}</p>
       </div>
     );
   }
@@ -139,7 +147,7 @@ export const TicketDetail = () => {
               {ticket.description}
             </div>
 
-            {ticket.attachmentIds.length > 0 && (
+            {(ticket.attachmentIds || []).length > 0 && (
               <div className="flex items-center gap-2 text-sm text-gray-500">
                 <Paperclip className="w-4 h-4" />
                 <span>{ticket.attachmentIds.length} 个附件</span>
@@ -147,7 +155,7 @@ export const TicketDetail = () => {
             )}
 
             <div className="flex flex-wrap gap-2 pt-4 border-t border-gray-100">
-              {ticket.tags.map((tag) => (
+              {(ticket.tags || []).map((tag) => (
                 <span
                   key={tag}
                   className="inline-flex items-center gap-1 px-2 py-1 bg-gray-100 text-gray-600 rounded-md text-xs"

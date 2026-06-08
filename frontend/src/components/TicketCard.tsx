@@ -38,10 +38,10 @@ export const TicketCard = ({ ticket }: TicketCardProps) => {
               <span className="ml-1">{ticket.customerName || '未知用户'}</span>
             </span>
             <span>{formatRelativeTime(ticket.createdAt)}</span>
-            {ticket.attachmentIds.length > 0 && (
+            {(ticket.attachmentIds || []).length > 0 && (
               <span className="flex items-center gap-1">
                 <Paperclip className="w-3 h-3" />
-                {ticket.attachmentIds.length}
+                {ticket.attachmentIds?.length}
               </span>
             )}
             <span className="flex items-center gap-1">

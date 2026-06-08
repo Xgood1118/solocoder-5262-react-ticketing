@@ -126,29 +126,111 @@ func (s *MemoryStore) initSeedData() {
 	templates := []*Template{
 		{
 			ID:        s.idGen.Generate(),
-			Title:     "Greeting",
-			Body:      "Hello! Thank you for contacting us. How can we help you today?",
-			Category:  "general",
+			Title:     "问候语",
+			Body:      "您好！感谢您联系我们。请问有什么可以帮助您的？",
+			Category:  "通用",
 			CreatedAt: now,
 		},
 		{
 			ID:        s.idGen.Generate(),
-			Title:     "Password Reset",
-			Body:      "Please follow these steps to reset your password...",
-			Category:  "account",
+			Title:     "密码重置",
+			Body:      "请按照以下步骤重置您的密码：\n1. 点击登录页的'忘记密码'\n2. 输入注册邮箱\n3. 查收重置邮件",
+			Category:  "账户",
 			CreatedAt: now,
 		},
 		{
 			ID:        s.idGen.Generate(),
-			Title:     "Refund Request",
-			Body:      "We've received your refund request. It will be processed within 3-5 business days.",
-			Category:  "billing",
+			Title:     "退款申请",
+			Body:      "我们已收到您的退款申请。退款将在3-5个工作日内原路返回。",
+			Category:  "账单",
 			CreatedAt: now,
 		},
 	}
 	for _, t := range templates {
 		s.templates[t.ID] = t
 	}
+
+	sampleTickets := []*Ticket{
+		{
+			ID:             s.idGen.Generate(),
+			Title:          "无法登录系统",
+			Description:    "今早开始无法登录，输入正确密码后一直转圈，然后提示'网络错误'。已经试过重启浏览器和清除缓存都不行。",
+			Priority:       PriorityP1,
+			Status:         StatusOpen,
+			CustomerID:     customer1.ID,
+			CustomerName:   customer1.Name,
+			AgentID:        agent1.ID,
+			AgentName:      agent1.Name,
+			Category:       "技术支持",
+			Tags:           []string{"登录", "网络"},
+			CreatedAt:      now.Add(-2 * time.Hour),
+			UpdatedAt:      now.Add(-1 * time.Hour),
+			FirstResponseAt: ptrTime(now.Add(-1 * time.Hour)),
+			SlaResponseDue: now.Add(6 * time.Hour).Unix(),
+			AttachmentIDs:  []string{},
+		},
+		{
+			ID:             s.idGen.Generate(),
+			Title:          "订单付款后一直没发货",
+			Description:    "上周日下的订单，已经付款了，但订单状态还是'待发货'。想问问什么时候能发？",
+			Priority:       PriorityP2,
+			Status:         StatusPending,
+			CustomerID:     customer2.ID,
+			CustomerName:   customer2.Name,
+			AgentID:        agent2.ID,
+			AgentName:      agent2.Name,
+			Category:       "订单咨询",
+			Tags:           []string{"发货", "订单"},
+			CreatedAt:      now.Add(-24 * time.Hour),
+			UpdatedAt:      now.Add(-12 * time.Hour),
+			FirstResponseAt: ptrTime(now.Add(-20 * time.Hour)),
+			SlaResponseDue: now.Add(0 * time.Hour).Unix(),
+			AttachmentIDs:  []string{},
+		},
+		{
+			ID:             s.idGen.Generate(),
+			Title:          "网站页面显示错乱",
+			Description:    "首页的轮播图在手机上显示不正常，图片被拉伸了。用的是 iPhone 14，Safari 浏览器。",
+			Priority:       PriorityP0,
+			Status:         StatusNew,
+			CustomerID:     customer1.ID,
+			CustomerName:   customer1.Name,
+			AgentID:        0,
+			AgentName:      "",
+			Category:       "技术支持",
+			Tags:           []string{"移动端", "兼容性"},
+			CreatedAt:      now.Add(-30 * time.Minute),
+			UpdatedAt:      now.Add(-30 * time.Minute),
+			SlaResponseDue: now.Add(90 * time.Minute).Unix(),
+			AttachmentIDs:  []string{},
+		},
+		{
+			ID:             s.idGen.Generate(),
+			Title:          "会员积分什么时候到账",
+			Description:    "上个月消费的积分还没到账，想问一下积分规则是什么，多久到账一次？",
+			Priority:       PriorityP3,
+			Status:         StatusSolved,
+			CustomerID:     customer2.ID,
+			CustomerName:   customer2.Name,
+			AgentID:        agent1.ID,
+			AgentName:      agent1.Name,
+			Category:       "账户咨询",
+			Tags:           []string{"积分", "会员"},
+			CreatedAt:      now.Add(-72 * time.Hour),
+			UpdatedAt:      now.Add(-48 * time.Hour),
+			ResolvedAt:     ptrTime(now.Add(-48 * time.Hour)),
+			FirstResponseAt: ptrTime(now.Add(-70 * time.Hour)),
+			SlaResponseDue: now.Add(-60 * time.Hour).Unix(),
+			AttachmentIDs:  []string{},
+		},
+	}
+	for _, t := range sampleTickets {
+		s.tickets[t.ID] = t
+	}
+}
+
+func ptrTime(t time.Time) *time.Time {
+	return &t
 }
 
 func (s *MemoryStore) startAutoSave() {

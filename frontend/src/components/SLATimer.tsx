@@ -4,7 +4,7 @@ import { formatSlaRemaining, getSlaStatus, getSlaRemainingMs } from '../utils/sl
 import { Clock, AlertTriangle, AlertCircle, CheckCircle } from 'lucide-react';
 
 interface SLATimerProps {
-  slaDue: string;
+  slaDue?: string | number | null;
   priority: TicketPriority;
 }
 
@@ -19,8 +19,18 @@ export const SLATimer = ({ slaDue, priority }: SLATimerProps) => {
     return () => clearInterval(timer);
   }, []);
 
-  const status = getSlaStatus(slaDue, priority);
-  const remaining = getSlaRemainingMs(slaDue);
+  if (!slaDue) {
+    return (
+      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-sm font-medium bg-gray-100 text-gray-500">
+        <Clock className="w-4 h-4" />
+        <span>--</span>
+      </div>
+    );
+  }
+
+  const slaDueStr = typeof slaDue === 'number' ? new Date(slaDue * 1000).toISOString() : slaDue;
+  const status = getSlaStatus(slaDueStr, priority);
+  const remaining = getSlaRemainingMs(slaDueStr);
   const isExpired = remaining <= 0;
 
   const statusConfig = {
@@ -60,7 +70,7 @@ export const SLATimer = ({ slaDue, priority }: SLATimerProps) => {
       }`}
     >
       <Icon className="w-4 h-4" />
-      <span>{formatSlaRemaining(slaDue)}</span>
+      <span>{formatSlaRemaining(slaDueStr)}</span>
       {isExpired && <span className="text-xs font-bold">超时</span>}
     </div>
   );

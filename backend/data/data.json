@@ -1,160 +1,191 @@
 {
   "users": {
-    "22467227865845760": {
-      "id": 22467227865845760,
+    "80569746591744": {
+      "id": 80569746591744,
       "name": "Admin",
       "email": "admin@example.com",
       "role": "admin",
       "avatar": "",
       "status": "online",
-      "created_at": "2026-06-08T06:15:45.4129822+08:00"
+      "created_at": "2026-06-08T15:41:38.3783966+08:00"
     },
-    "22467227865845761": {
-      "id": 22467227865845761,
+    "80569746591745": {
+      "id": 80569746591745,
       "name": "Alice Wang",
       "email": "alice@example.com",
       "role": "agent",
       "avatar": "",
       "status": "online",
-      "created_at": "2026-06-08T06:15:45.4129822+08:00"
+      "created_at": "2026-06-08T15:41:38.3783966+08:00"
     },
-    "22467227865845762": {
-      "id": 22467227865845762,
+    "80569746591746": {
+      "id": 80569746591746,
       "name": "Bob Chen",
       "email": "bob@example.com",
       "role": "agent",
       "avatar": "",
       "status": "online",
-      "created_at": "2026-06-08T06:15:45.4129822+08:00"
+      "created_at": "2026-06-08T15:41:38.3783966+08:00"
     },
-    "22467227865845763": {
-      "id": 22467227865845763,
+    "80569746591747": {
+      "id": 80569746591747,
       "name": "Customer One",
       "email": "customer1@example.com",
       "role": "customer",
       "avatar": "",
       "status": "online",
-      "created_at": "2026-06-08T06:15:45.4129822+08:00"
+      "created_at": "2026-06-08T15:41:38.3783966+08:00"
     },
-    "22467227865845764": {
-      "id": 22467227865845764,
+    "80569746591748": {
+      "id": 80569746591748,
       "name": "Customer Two",
       "email": "customer2@example.com",
       "role": "customer",
       "avatar": "",
       "status": "offline",
-      "created_at": "2026-06-08T06:15:45.4129822+08:00"
+      "created_at": "2026-06-08T15:41:38.3783966+08:00"
     }
   },
   "tickets": {
-    "22467231921868800": {
-      "id": 22467231921868800,
-      "title": "????",
-      "description": "??????,??????",
+    "80569746591752": {
+      "id": 80569746591752,
+      "title": "无法登录系统",
+      "description": "今早开始无法登录，输入正确密码后一直转圈，然后提示'网络错误'。已经试过重启浏览器和清除缓存都不行。",
       "priority": "P1",
       "status": "open",
-      "customer_id": 22467227865845763,
+      "customer_id": 80569746591747,
       "customer_name": "Customer One",
-      "agent_id": 22467227865845761,
-      "agent_name": "Alice Wang",
-      "category": "????",
-      "tags": null,
-      "created_at": "2026-06-08T06:16:16.3571813+08:00",
-      "updated_at": "2026-06-08T06:16:16.3577094+08:00",
-      "resolved_at": null,
-      "closed_at": null,
-      "first_response_at": "2026-06-08T06:16:16.3577094+08:00",
-      "sla_response_due": 1780899376,
-      "attachment_ids": []
-    },
-    "22468856185622528": {
-      "id": 22468856185622528,
-      "title": "���Թ���",
-      "description": "����һ�����Թ���",
-      "priority": "P1",
-      "status": "open",
-      "customer_id": 22467227865845763,
-      "customer_name": "Customer One",
-      "agent_id": 22467227865845762,
+      "agent_id": 80569746591746,
       "agent_name": "Bob Chen",
-      "category": "",
-      "tags": null,
-      "created_at": "2026-06-08T09:42:48.5060042+08:00",
-      "updated_at": "2026-06-08T09:42:48.5060042+08:00",
+      "category": "技术支持",
+      "tags": [
+        "登录",
+        "网络"
+      ],
+      "created_at": "2026-06-08T13:41:38.3783966+08:00",
+      "updated_at": "2026-06-08T16:17:29.5642602+08:00",
       "resolved_at": null,
       "closed_at": null,
-      "first_response_at": "2026-06-08T09:42:48.5060042+08:00",
-      "sla_response_due": 1780911768,
+      "first_response_at": "2026-06-08T14:41:38.3783966+08:00",
+      "sla_response_due": 1780926098,
       "attachment_ids": []
     },
-    "22468896491835392": {
-      "id": 22468896491835392,
-      "title": "网络连接问题",
-      "description": "客户报告无法访问内网VPN，请尽快处理",
+    "80569746591753": {
+      "id": 80569746591753,
+      "title": "订单付款后一直没发货",
+      "description": "上周日下的订单，已经付款了，但订单状态还是'待发货'。想问问什么时候能发？",
+      "priority": "P2",
+      "status": "pending",
+      "customer_id": 80569746591748,
+      "customer_name": "Customer Two",
+      "agent_id": 80569746591746,
+      "agent_name": "Bob Chen",
+      "category": "订单咨询",
+      "tags": [
+        "发货",
+        "订单"
+      ],
+      "created_at": "2026-06-07T15:41:38.3783966+08:00",
+      "updated_at": "2026-06-08T03:41:38.3783966+08:00",
+      "resolved_at": null,
+      "closed_at": null,
+      "first_response_at": "2026-06-07T19:41:38.3783966+08:00",
+      "sla_response_due": 1780904498,
+      "attachment_ids": []
+    },
+    "80569746591754": {
+      "id": 80569746591754,
+      "title": "网站页面显示错乱",
+      "description": "首页的轮播图在手机上显示不正常，图片被拉伸了。用的是 iPhone 14，Safari 浏览器。",
       "priority": "P0",
       "status": "open",
-      "customer_id": 22467227865845763,
+      "customer_id": 80569746591747,
       "customer_name": "Customer One",
-      "agent_id": 22467227865845761,
+      "agent_id": 80569746591745,
       "agent_name": "Alice Wang",
-      "category": "网络",
+      "category": "技术支持",
       "tags": [
-        "vpn",
-        "紧急"
+        "移动端",
+        "兼容性"
       ],
-      "created_at": "2026-06-08T09:47:56.0182012+08:00",
-      "updated_at": "2026-06-08T09:47:56.0197151+08:00",
+      "created_at": "2026-06-08T15:11:38.3783966+08:00",
+      "updated_at": "2026-06-08T16:17:29.3984967+08:00",
       "resolved_at": null,
       "closed_at": null,
-      "first_response_at": "2026-06-08T09:47:56.0197151+08:00",
-      "sla_response_due": 1780890476,
+      "first_response_at": "2026-06-08T16:17:29.3984967+08:00",
+      "sla_response_due": 1780909898,
+      "attachment_ids": []
+    },
+    "80569746591755": {
+      "id": 80569746591755,
+      "title": "会员积分什么时候到账",
+      "description": "上个月消费的积分还没到账，想问一下积分规则是什么，多久到账一次？",
+      "priority": "P3",
+      "status": "solved",
+      "customer_id": 80569746591748,
+      "customer_name": "Customer Two",
+      "agent_id": 80569746591745,
+      "agent_name": "Alice Wang",
+      "category": "账户咨询",
+      "tags": [
+        "积分",
+        "会员"
+      ],
+      "created_at": "2026-06-05T15:41:38.3783966+08:00",
+      "updated_at": "2026-06-06T15:41:38.3783966+08:00",
+      "resolved_at": "2026-06-06T15:41:38.3783966+08:00",
+      "closed_at": null,
+      "first_response_at": "2026-06-05T17:41:38.3783966+08:00",
+      "sla_response_due": 1780688498,
       "attachment_ids": []
     }
   },
-  "comments": {},
+  "comments": {
+    "80569746591752": [
+      {
+        "id": 80572002078720,
+        "ticket_id": 80569746591752,
+        "author_id": 80569746591744,
+        "author_name": "Admin",
+        "body": "�������� R2 ����",
+        "is_internal": false,
+        "attachment_ids": [],
+        "created_at": "2026-06-08T16:17:29.7076056+08:00"
+      },
+      {
+        "id": 80572024098816,
+        "ticket_id": 80569746591752,
+        "author_id": 80569746591744,
+        "author_name": "Admin",
+        "body": "测试评论 R2 评估",
+        "is_internal": false,
+        "attachment_ids": [],
+        "created_at": "2026-06-08T16:17:50.3051872+08:00"
+      }
+    ]
+  },
   "templates": {
-    "22467227865845765": {
-      "id": 22467227865845765,
-      "title": "Greeting",
-      "body": "Hello! Thank you for contacting us. How can we help you today?",
-      "category": "general",
-      "created_at": "2026-06-08T06:15:45.4129822+08:00"
+    "80569746591749": {
+      "id": 80569746591749,
+      "title": "问候语",
+      "body": "您好！感谢您联系我们。请问有什么可以帮助您的？",
+      "category": "通用",
+      "created_at": "2026-06-08T15:41:38.3783966+08:00"
     },
-    "22467227865845766": {
-      "id": 22467227865845766,
-      "title": "Password Reset",
-      "body": "Please follow these steps to reset your password...",
-      "category": "account",
-      "created_at": "2026-06-08T06:15:45.4129822+08:00"
+    "80569746591750": {
+      "id": 80569746591750,
+      "title": "密码重置",
+      "body": "请按照以下步骤重置您的密码：\n1. 点击登录页的'忘记密码'\n2. 输入注册邮箱\n3. 查收重置邮件",
+      "category": "账户",
+      "created_at": "2026-06-08T15:41:38.3783966+08:00"
     },
-    "22467227865845767": {
-      "id": 22467227865845767,
-      "title": "Refund Request",
-      "body": "We've received your refund request. It will be processed within 3-5 business days.",
-      "category": "billing",
-      "created_at": "2026-06-08T06:15:45.4129822+08:00"
+    "80569746591751": {
+      "id": 80569746591751,
+      "title": "退款申请",
+      "body": "我们已收到您的退款申请。退款将在3-5个工作日内原路返回。",
+      "category": "账单",
+      "created_at": "2026-06-08T15:41:38.3783966+08:00"
     }
   },
-  "daily_stats": {
-    "2026-06-08": {
-      "date": "2026-06-08",
-      "new_count": 3,
-      "resolved_count": 0,
-      "closed_count": 0,
-      "avg_resolution_minutes": 0,
-      "sla_achieved_count": 0,
-      "sla_total_count": 3,
-      "per_agent": {
-        "-1": {
-          "agent_id": -1,
-          "agent_name": "",
-          "resolved_count": 0,
-          "new_count": 3,
-          "avg_resolution_min": 0,
-          "sla_achieved": 0,
-          "sla_total": 3
-        }
-      }
-    }
-  }
+  "daily_stats": {}
 }

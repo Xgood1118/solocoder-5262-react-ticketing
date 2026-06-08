@@ -7,8 +7,8 @@ import (
 )
 
 const (
-	epoch         = int64(1609459200000)
-	machineIDBits = uint(5)
+	epoch         = int64(1704067200)
+	machineIDBits = uint(8)
 	sequenceBits  = uint(12)
 	maxMachineID  = int64(-1 ^ (-1 << machineIDBits))
 	maxSequence   = int64(-1 ^ (-1 << sequenceBits))
@@ -38,7 +38,7 @@ func (g *IDGenerator) Generate() int64 {
 	g.mu.Lock()
 	defer g.mu.Unlock()
 
-	now := time.Now().UnixMilli()
+	now := time.Now().Unix()
 
 	if now < g.lastTime {
 		now = g.lastTime
@@ -48,7 +48,7 @@ func (g *IDGenerator) Generate() int64 {
 		g.sequence = (g.sequence + 1) & maxSequence
 		if g.sequence == 0 {
 			for now <= g.lastTime {
-				now = time.Now().UnixMilli()
+				now = time.Now().Unix()
 			}
 		}
 	} else {
